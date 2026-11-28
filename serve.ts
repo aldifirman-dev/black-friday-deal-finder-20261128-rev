@@ -4,10 +4,10 @@ import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('./app', import.meta.url)));
-const portArgument = process.argv.indexOf('--port');
-const requestedPort = portArgument === -1 ? 8080 : Number(process.argv[portArgument + 1]);
-const port = Number.isInteger(requestedPort) && requestedPort > 0 && requestedPort < 65536 ? requestedPort : 8080;
-const mime = {
+const portFlag = process.argv.indexOf('--port');
+const chosenPort = portFlag < 0 ? 8080 : Number(process.argv[portFlag + 1]);
+const port = Number.isInteger(chosenPort) && chosenPort > 0 && chosenPort < 65536 ? chosenPort : 8080;
+const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -21,26 +21,23 @@ createServer((request, response) => {
     response.writeHead(400).end('bad request');
     return;
   }
-  if (pathname.endsWith('/')) pathname += 'index.html';
-  const file = resolve(join(root, normalize(pathname)));
+  const wanted = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
+  const file = resolve(join(root, normalize(wanted)));
   if (file !== root && !file.startsWith(`${root}${sep}`)) {
     response.writeHead(403).end('forbidden');
     return;
   }
-
-  let size;
   try {
-    const stats = statSync(file);
-    if (!stats.isFile()) throw new Error('not a file');
-    size = stats.size;
+    if (!statSync(file).isFile()) throw new Error('not a file');
   } catch {
     response.writeHead(404).end('not found');
     return;
   }
   response.writeHead(200, {
-    'content-type': mime[extname(file).toLowerCase()] ?? 'application/octet-stream',
-    'content-length': size,
+    'content-type': types[extname(file)] ?? 'application/octet-stream',
     'cache-control': 'no-store',
   });
   createReadStream(file).pipe(response);
-}).listen(port, '127.0.0.1', () => console.log(`app/ is on http://localhost:${port}`));
+}).listen(port, '127.0.0.1', () => {
+  console.log(`Bargain Beacon is available on http://localhost:${port}`);
+});

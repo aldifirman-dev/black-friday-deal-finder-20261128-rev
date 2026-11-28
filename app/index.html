@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101a30">
+  <meta name="theme-color" content="#101a2b">
   <title>Bargain Beacon — Black Friday 2026</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="main.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#/" aria-label="Bargain Beacon home"><span class="brand-mark" aria-hidden="true">B</span><span>Bargain Beacon</span></a>
-    <p>Black Friday 2026 — real deals, checked by hand</p>
-    <div id="stats" class="stats" aria-label="Deal statistics"></div>
-  </header>
-  <main id="app" class="page"></main>
-  <footer class="site-footer">Prices can change quickly. Check the store before you buy.</footer>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="#/" aria-label="Bargain Beacon home"><span class="brand-mark">B</span><span><strong>Bargain Beacon</strong><small>Black Friday 2026 — real deals, checked by hand</small></span></a>
+      <div id="stats" class="stats" aria-label="Deal board statistics"></div>
+    </header>
+    <main id="app" aria-live="polite"></main>
+    <footer>Independent deal notes · Prices can change at the store.</footer>
+  </div>
 </body>
 </html>

@@ -1,6 +1,3 @@
-export const percentOff = ({ price, was }) => Math.round((1 - price / was) * 100);
-export const saved = ({ price, was }) => was - price;
-
 export function money(value) {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -10,13 +7,23 @@ export function money(value) {
   }).format(value);
 }
 
-export function checkedDate(iso) {
-  return new Intl.DateTimeFormat('en-US', {
+export function shortDate(iso) {
+  const date = new Date(iso);
+  const day = new Intl.DateTimeFormat('en-US', {
+    day: '2-digit',
     month: 'short',
-    day: 'numeric',
     year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
     timeZone: 'UTC',
-  }).format(new Date(iso));
+  }).format(date);
+  const time = new Intl.DateTimeFormat('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'UTC',
+  }).format(date);
+  return `${day} · ${time} UTC`;
+}
+
+export function saved(deal) {
+  return deal.was - deal.price;
 }
